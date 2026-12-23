@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pks"
-version = "0.1.0-dev"
+version = "0.1.0"
 description = "Personal Knowledge System — a local, provenance-preserving second brain with deterministic curation, AI synthesis, and conversational retrieval."
 readme = "README.md"
 license = { text = "Apache-2.0" }

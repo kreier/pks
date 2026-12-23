@@ -1,6 +1,6 @@
 # PKS — Project Status
 
-**Version:** `0.1.0-dev`  
+**Version:** `0.1.0`  
 **Last Updated:** `2026-12-23`  
 **Current Phase:** Phase 1 — Scaffold & Foundation
 
