@@ -1,0 +1,26 @@
+# =============================================================================
+# Curator Inclusion / Exclusion Rules Template (config/filters.example.yml)
+# Copy to config/filters.yml to customize deterministic filtering.
+# =============================================================================
+version: "1"
+
+# File extensions supported by Curator scanners
+include_extensions:
+  - ".md"
+  - ".txt"
+  - ".eml"
+
+# Substrings or sender patterns to exclude (case-insensitive)
+exclude_senders:
+  - "noreply@"
+  - "no-reply@"
+  - "notifications@"
+
+# Filename glob patterns to ignore during scanning
+exclude_paths:
+  - "*.tmp"
+  - ".DS_Store"
+  - ".gitkeep"
+
+# Skip empty messages after stripping whitespace
+drop_empty_messages: true

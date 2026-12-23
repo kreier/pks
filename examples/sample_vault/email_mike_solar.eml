@@ -1,0 +1,16 @@
+From: Mike <mike@example.com>
+To: owner@example.com
+Subject: Solar inverter sizing notes
+Date: Wed, 23 Dec 2026 09:15:00 +0700
+Message-ID: <sample-email-001@example.com>
+Content-Type: text/plain; charset="utf-8"
+
+Hi Owner,
+
+I checked the load profile for the workshop shed. A 5 kW hybrid inverter
+should cover peak daytime usage with comfortable headroom.
+
+Let's review battery sizing next week.
+
+Best,
+Mike

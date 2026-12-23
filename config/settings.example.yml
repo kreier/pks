@@ -1,0 +1,49 @@
+# =============================================================================
+# Personal Knowledge System (PKS) — Configuration Template
+# Copy to config/settings.yml and customize for your local environment.
+# Never commit config/settings.yml with private paths or credentials.
+# =============================================================================
+version: "1"
+
+# -----------------------------------------------------------------------------
+# 1. Data Buckets (kept strictly outside the public git repository)
+# -----------------------------------------------------------------------------
+storage:
+  # Root folder holding the three buckets. Can be overridden with PKS_DATA_DIR.
+  data_dir: "./data"
+  raw_vault: "raw_vault"
+  curated_archive: "curated_archive"
+  knowledge_base: "knowledge_base"
+  # SQLite database inside curated_archive/
+  archive_db: "archive.db"
+
+# -----------------------------------------------------------------------------
+# 2. Curator (Deterministic Processing Engine)
+# -----------------------------------------------------------------------------
+curator:
+  identities_file: "config/identities.yml"
+  filters_file: "config/filters.yml"
+  hash_algorithm: "sha256"
+  preserve_source_copies: true
+
+# -----------------------------------------------------------------------------
+# 3. Synthesizer (AI / LLM Knowledge Enrichment)
+# -----------------------------------------------------------------------------
+synthesizer:
+  # Provider options: mock | ollama | openai_compatible
+  provider: "mock"
+  endpoint: "http://localhost:11434"
+  model: "qwen2.5:14b"
+  embedding_model: "nomic-embed-text"
+  timeout_seconds: 180
+  playbook_path: "synthesis/playbook.md"
+  workboard_path: "synthesis/workboard.md"
+  log_path: "synthesis/log.md"
+  templates_dir: "templates"
+
+# -----------------------------------------------------------------------------
+# 4. Companion (Conversational Retrieval Interface)
+# -----------------------------------------------------------------------------
+companion:
+  default_search_limit: 5
+  include_provenance: true

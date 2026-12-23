@@ -273,3 +273,65 @@ The Companion combines retrieval, deterministic queries, and LLM reasoning to pr
 The PKS should become a continuously maintained, searchable representation of personal knowledge across communication channels and documents.
 
 It should combine the reliability of deterministic data processing with the flexibility of AI-assisted interpretation, while preserving the ability to inspect, verify, and revisit every important conclusion.
+
+## Quickstart (Scaffold)
+
+Requirements: Python 3.11+ and `PyYAML` (optional: `pip install -e ".[dev]"`).
+
+```bash
+# 1. Copy example configs for local use (these copies are git-ignored)
+cp config/settings.example.yml config/settings.yml
+cp config/identities.example.yml config/identities.yml
+cp config/filters.example.yml config/filters.yml
+
+# 2. Initialize the three private data buckets under ./data (git-ignored)
+PYTHONPATH=src python3 -m pks init
+
+# 3. Curate the safe synthetic sample vault
+PYTHONPATH=src python3 -m pks curate --source examples/sample_vault
+
+# 4. Inspect exact Curated Archive statistics
+PYTHONPATH=src python3 -m pks stats
+PYTHONPATH=src python3 -m pks stats --person mike
+
+# 5. Run a mock synthesis pass into ./data/knowledge_base/
+PYTHONPATH=src python3 -m pks synthesize --no-log
+
+# 6. Ask the Companion interface
+PYTHONPATH=src python3 -m pks ask "How many messages do I have?"
+PYTHONPATH=src python3 -m pks ask "inverter"
+```
+
+## Repository Layout
+
+```text
+pks/
+├── config/                  # *.example.yml templates (local *.yml is git-ignored)
+├── docs/                    # Architecture, data model, roadmap, status, ADRs
+├── examples/sample_vault/   # Safe synthetic .eml, WhatsApp .txt, and .md fixtures
+├── scripts/                 # lint_frontmatter.py schema validator
+├── src/pks/                 # Core Python package
+│   ├── config.py            # YAML + environment config loader
+│   ├── models.py            # Bucket dataclasses & enums
+│   ├── storage.py           # Bucket setup, SHA-256 hashing, SQLite archive
+│   ├── curator/             # Deterministic parsing, identity resolution, pipeline
+│   ├── synthesizer/         # Playbook-driven synthesis & mock LLM provider
+│   ├── companion/           # Hybrid exact-SQL + KB retrieval interface
+│   └── cli.py               # `pks` CLI entry point
+├── synthesis/               # Versioned playbook, workboard, append-only log
+├── templates/               # Knowledge Base note templates (frontmatter.md)
+├── tests/                   # Automated unit & end-to-end tests
+├── AGENT.md                 # Operating rules & hard invariants for AI agents
+└── frontmatter.md           # Single source of truth for KB note frontmatter
+```
+
+## Documentation
+
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Data Model](docs/DATA_MODEL.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Current Status](docs/STATUS.md)
+- [Architectural Decision Records](docs/decisions/)
+- [Note Frontmatter Schema](frontmatter.md)
+- [AI Agent Instructions](AGENT.md)
+

@@ -1,0 +1,31 @@
+# =============================================================================
+# Identity Resolution Rules Template (config/identities.example.yml)
+# Copy to config/identities.yml to map real aliases across channels.
+# Never commit personal contact details to a public repository.
+# =============================================================================
+version: "1"
+
+people:
+  - id: "self"
+    display_name: "Owner"
+    role: "owner"
+    identifiers:
+      email:
+        - "owner@example.com"
+      whatsapp:
+        - "Owner"
+      handles:
+        - "@owner"
+
+  - id: "mike"
+    display_name: "Mike"
+    role: "contact"
+    identifiers:
+      email:
+        - "mike@example.com"
+        - "m.example@work.example.org"
+      whatsapp:
+        - "Mike"
+        - "+1-555-0100"
+      handles:
+        - "@mike"
