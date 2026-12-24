@@ -1,4 +1,8 @@
 # pks
+
+![GitHub License](https://img.shields.io/github/license/kreier/pks)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/pks)
+
 Personal Knowledge System - a local second brain.
 
 ## Structure
